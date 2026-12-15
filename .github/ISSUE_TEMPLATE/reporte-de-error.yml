@@ -1,0 +1,107 @@
+name: Reporte de error
+description: Reportar un error encontrado al ejecutar un caso de prueba.
+title: "[ID-CASO] Descripción corta del error"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Un buen reporte permite que otra persona reproduzca el error sin hacer preguntas.
+        Título sugerido: `[CAL-03] El total no coincide con la suma de los productos`.
+  - type: input
+    id: caso
+    attributes:
+      label: Caso de prueba
+      description: ID del caso en la planilla.
+      placeholder: "CAL-03"
+    validations:
+      required: true
+  - type: dropdown
+    id: ciclo
+    attributes:
+      label: Ciclo
+      options:
+        - Ciclo 1
+        - Ciclo 2
+        - Ciclo 3
+    validations:
+      required: true
+  - type: dropdown
+    id: usuario
+    attributes:
+      label: Usuario
+      options:
+        - standard_user
+        - locked_out_user
+        - problem_user
+        - performance_glitch_user
+        - error_user
+        - visual_user
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Navegador y sistema
+      placeholder: "Chrome (versión) en Windows"
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducir
+      description: Desde la página de inicio de sesión, un paso por línea.
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+      description: Lo que dice el caso de prueba.
+    validations:
+      required: true
+  - type: textarea
+    id: obtenido
+    attributes:
+      label: Resultado obtenido
+      description: Lo que pasó de verdad, con el texto exacto de los mensajes y los montos que se vieron.
+    validations:
+      required: true
+  - type: dropdown
+    id: severidad
+    attributes:
+      label: Severidad
+      description: "Crítica: impide comprar o iniciar sesión · Alta: resultado incorrecto en una función importante · Media: falla, pero hay otra forma de hacerlo · Baja: visual o de texto."
+      options:
+        - Crítica
+        - Alta
+        - Media
+        - Baja
+    validations:
+      required: true
+  - type: dropdown
+    id: reproducible
+    attributes:
+      label: ¿Se repite siempre?
+      options:
+        - Sí, siempre
+        - A veces
+        - Pasó una sola vez
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidencia
+      description: Arrastrar aquí la captura o el video. Nombre sugerido del archivo, por ejemplo C1-CAL-03.png.
+    validations:
+      required: true
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas
+      description: Opcional. Por ejemplo, si con standard_user funciona bien.
